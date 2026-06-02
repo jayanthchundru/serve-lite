@@ -1,5 +1,5 @@
 import torch 
-
+from typing import Optional
 class Sampler():
     '''
         Converts model logits into the next token 
@@ -7,8 +7,8 @@ class Sampler():
     
     def __init__(self, 
                 temperature: float=0.0,
-                top_k : int | None = None,
-                top_p : float | None = None) :
+                top_k : Optional[int] = None,
+                top_p : Optional[float] = None) :
         
         self.temperature = temperature
         self.top_k = top_k

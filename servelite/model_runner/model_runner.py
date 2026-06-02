@@ -1,17 +1,18 @@
 import torch 
-from transformers import AutoTokenizer, AutoModelforCausalLM
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from typing import Optional
 
 class ModelRunner:
     '''
     Loads Tokenizer/Model and runs forward pass
     
     '''
-    def __init__(self, model_name: str, device: str | None = None):
+    def __init__(self, model_name: str, device: Optional[str]):
         self.model_name = model_name
-        self.device = device or ("cuda" if torch.cuda_is_available() else "cpu")
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelforCausalLM.from_pretrained(model_name, torch_dtype=torch.float16 if self.device == "cuda" else torch.float32).to(self.device)
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16 if self.device == "cuda" else torch.float32).to(self.device)
         self.model.eval()
     
     def encode(self, prompt: str) -> torch.Tensor:
@@ -23,4 +24,4 @@ class ModelRunner:
     
     @torch.no_grad()
     def forward(self, input_ids: torch.Tensor):
-        return self.model(inputs=input_ids)
+        return self.model(input_ids=input_ids)
