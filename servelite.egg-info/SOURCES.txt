@@ -10,9 +10,12 @@ servelite/attention/__init__.py
 servelite/engine/__init__.py
 servelite/engine/engine.py
 servelite/kv_cache/__init__.py
+servelite/kv_cache/block_allocator.py
+servelite/kv_cache/block_table.py
 servelite/model_runner/__init__.py
 servelite/model_runner/model_runner.py
 servelite/request_manager/__init__.py
 servelite/sampler/__init__.py
 servelite/sampler/sampler.py
 servelite/scheduler/__init__.py
+tests/test_block_allocator.py
